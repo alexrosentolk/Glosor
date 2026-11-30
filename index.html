@@ -1,0 +1,56 @@
+
+<div class="app">
+  <header>
+    <h1>Glosor</h1>
+    <nav>
+      <button onclick="showPage('words')">Ordlista</button>
+      <button onclick="showPage('quiz')">Förhör</button>
+    </nav>
+  </header>
+
+  <main id="words">
+    <h2>Ordlista</h2>
+    <div id="wordFilters"></div>
+
+    <form id="wordForm">
+      <input type="hidden" id="id">
+
+      <input id="word" placeholder="Ord (franska)" required>
+      <input id="meaning" placeholder="Betydelse (svenska)" required>
+      <input id="example" placeholder="Exempelmening (valfritt)">
+      <input id="tag" placeholder="Tagg (valfritt)">
+
+      <button type="submit">Spara ord</button>
+      <button type="button" onclick="resetForm()">Rensa</button>
+    </form>
+
+    <div id="wordList"></div>
+  </main>
+
+  <main id="quiz" hidden>
+    <h2>Förhör</h2>
+    <div id="quizFilters"></div>
+
+    
+
+    <select id="direction">
+      <option value="fr">Franska → Svenska</option>
+      <option value="sv">Svenska → Franska</option>
+    </select>
+
+    <select id="mode">
+      <option value="choice">Flervalsalternativ</option>
+      <option value="flash">Flashcards</option>
+      <option value="write">Skriv svaret</option>
+    </select>
+
+    <label>
+      <input type="checkbox" id="showExample" checked>
+      Visa exempelmening
+    </label>
+
+    <button onclick="startQuiz()">Starta förhör</button>
+
+    <section id="quizArea"></section>
+  </main>
+</div>
