@@ -271,9 +271,9 @@ function showQuestion() {
   if (mode === "choice") {
     const options = [answer];
 
-    const others = words
-      .filter(w => w.id !== current.id)
-      .sort(() => Math.random() - 0.5);
+    const others = getFilteredWords(selectedQuizTags)
+  .filter(w => w.id !== current.id)
+  .sort(() => Math.random() - 0.5);
 
     others.slice(0, 3).forEach(w => {
       options.push(direction === "fr" ? w.meaning : w.word);
